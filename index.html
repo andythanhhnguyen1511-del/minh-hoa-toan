@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh họa bài toán</title>
+<meta name="description" content="Gõ bài toán có lời văn tiểu học, xem hình đồ vật 3D, sơ đồ đoạn thẳng và lời giải từng bước.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: bố mẹ ngồi cạnh con, vui nhưng rõ ràng
+   IDEA trang vở ô li: đề ở nhãn vở vàng, bài giải viết mực tím trên ô li
+   PICTURE hàng kẹo đếm được + sơ đồ đoạn thẳng kiểu SGK, đổi theo từng bước
+   COLOUR nhãn vàng #ffd23f, giấy trắng, mực tím; xanh = phần bằng, cam = phần hơn, đỏ gạch = phần bớt
+   TYPE Baloo 2 cho tiêu đề và số, Be Vietnam Pro cho chữ, Patrick Hand cho bài giải viết tay
+   LAYOUT laptop: nhãn đề trên cùng, dưới là hình (trái) + vở bài giải (phải); điện thoại: đề, hình, sơ đồ, bài giải */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15132a);--ink:light-dark(#1d1a2e,#f1eeff);--soft:light-dark(#5f5a7a,#aaa4cc);--band:light-dark(#ffd23f,#2b2550);--bandink:light-dark(#1d1a2e,#ffe9a0);--paper:light-dark(#fcfbff,#1c1934);--grid:light-dark(#ece7f8,#27234a);--grid2:light-dark(#d4c8f2,#3a3468);--pen:light-dark(#5427b8,#cbb6ff);--same:light-dark(#2f7fe0,#5ea6ff);--more:light-dark(#f07c10,#ffa24d);--cut:light-dark(#dc3b34,#ff6b63);--pile:light-dark(#8a5cf0,#a98bff);--line:light-dark(#d9d4ea,#3a345f);--card:light-dark(#ffffff,#1d1a36)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.top{background:var(--band);color:var(--bandink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:20px 32px;align-items:start}
+h1{font-size:clamp(32px,4.4vw,48px)}
+.intro p{margin:10px 0 0;max-width:34em}
+#ask label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;padding:12px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px}
+button{font:600 16px/1 "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--pen) 10%,var(--card))}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+.pri{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.pri:hover{background:color-mix(in srgb,var(--pen) 85%,#000)}
+#stat{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.chips span{font-size:14px;margin-right:2px}
+.chips button{min-height:36px;padding:0 12px;font-size:14px;border-width:1.5px;border-radius:999px}
+.panel{border:2px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:20px}
+.panel>summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;list-style:none;min-height:48px}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary b{font-family:"Baloo 2",sans-serif;font-size:18px}
+.panel>summary .ed{margin-left:auto;color:var(--pen);font-weight:600;white-space:nowrap}
+.panel[open]>summary .ed{display:none}
+#sum{color:var(--soft)}
+#edf{padding:4px 16px 4px;display:grid;gap:12px}
+.fr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.fr>.k{width:7.5em;font-weight:600;color:var(--soft)}
+.fr input,.fr select{font:16px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fr input[type=number]{width:5.5em}
+.fr input[type=text]{width:8em}
+.fr button{min-height:40px;font-size:14px;padding:0 12px}
+.edbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:8px 16px 16px}
+#ederr{color:var(--cut);font-weight:600}
+#board{position:relative}
+.nav{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 0 14px;background:var(--bg);z-index:2}
+#cap{font-size:clamp(22px,2.6vw,30px);flex:1 1 18em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pos{font:700 18px "Baloo 2",sans-serif;min-width:5.5em;text-align:center;white-space:nowrap}
+.sw{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-height:44px;padding:0 12px;border:2px dashed var(--pen);border-radius:12px;color:var(--pen);cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--pen)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.pic{display:grid;gap:14px}
+.objs{display:grid;gap:6px}
+.stage{position:relative;height:360px;border-radius:18px;overflow:hidden;background:linear-gradient(var(--paper),color-mix(in srgb,var(--pen) 9%,var(--paper)));border:2px solid var(--line);margin-bottom:44px;overflow:visible}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;border-radius:16px}
+.stage canvas:active{cursor:grabbing}
+.lab3{position:absolute;left:0;top:0;display:flex;gap:8px;align-items:baseline;padding:0 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:15px;line-height:1.5;white-space:nowrap;pointer-events:none}
+.lab3 span{font:700 18px/1.3 "Baloo 2",sans-serif;color:var(--pen)}
+.lab3.hl{border-color:var(--more);border-width:2px}
+.hint3d{position:absolute;left:0;right:0;top:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;font-size:14px;color:var(--soft)}
+.hint3d button{min-height:36px;font-size:14px;border-width:1.5px}
+[hidden]{display:none!important}
+.orow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;padding:8px 10px;border-radius:14px}
+.orow.hl{background:color-mix(in srgb,var(--more) 13%,transparent)}
+.olab{display:flex;flex-direction:column;gap:2px}
+.olab b{font-size:17px;overflow-wrap:anywhere}
+.val{font:700 22px/1.1 "Baloo 2",sans-serif;color:var(--pen)}
+.icons{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.g5{display:inline-flex;gap:5px;padding:3px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.ic{display:inline-flex;width:34px;height:26px;position:relative}
+.ic svg{width:100%;height:100%}
+.t-same{color:var(--same)}
+.t-more{color:var(--more)}
+.t-pile{color:var(--pile)}
+.t-cut{color:var(--cut)}
+.ic.t-cut svg{opacity:.32}
+.ic.t-cut::after{content:"";position:absolute;left:8%;right:8%;top:50%;border-top:2.5px solid var(--cut);transform:rotate(-28deg)}
+.bun{display:inline-flex;align-items:center;gap:2px;padding:2px 8px 2px 4px;margin:3px 6px 3px 0;border:2px solid currentColor;border-radius:10px;font:700 16px "Baloo 2",sans-serif;background:color-mix(in srgb,currentColor 12%,transparent)}
+.bun svg{width:28px;height:22px}
+.bun.t-cut{border-style:dashed;opacity:.6}
+.unk{display:inline-grid;place-items:center;width:6em;height:34px;border:2px dashed var(--soft);border-radius:10px;font:700 20px "Baloo 2",sans-serif;color:var(--soft)}
+.orow.hl .ic{animation:pop .42s cubic-bezier(.3,1.6,.6,1) backwards;animation-delay:calc(var(--k,0)*22ms)}
+@keyframes pop{from{transform:scale(0) rotate(-20deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.orow.hl .ic,.gom::before{animation:none}}
+.otot{padding:4px 10px;font-weight:600}
+.gom{position:relative;isolation:isolate;display:grid;gap:6px;padding:6px 4px;border:3px solid var(--pile);border-radius:18px}
+.gom::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;background:color-mix(in srgb,var(--pile) 18%,transparent);transform-origin:top;animation:pour .9s ease-out}
+.gom .otot{text-align:center}
+@keyframes pour{from{transform:scaleY(0)}}
+.lab3.tot{border:2px solid var(--pile);font-size:17px}
+.lab3.tot span{font-size:22px}
+.otot b{font:700 22px "Baloo 2",sans-serif;color:var(--pen)}
+.note{padding:14px;border:2px dashed var(--line);border-radius:14px;color:var(--soft);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);padding:0 10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.legend .cut{background:repeating-linear-gradient(45deg,var(--cut) 0 2px,transparent 2px 5px);outline:1.5px dashed var(--cut)}
+.fig{position:relative;min-height:120px;border-top:2px solid var(--line);margin-top:4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:"Baloo 2",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.s-same{fill:var(--same)}
+.s-more{fill:var(--more)}
+.s-pile{fill:var(--pile)}
+.s-cut{fill:url(#hatch);stroke:var(--cut);stroke-width:1.5;stroke-dasharray:4 3}
+.tk{stroke:var(--ink);stroke-width:1.5}
+.br{fill:none;stroke:var(--ink);stroke-width:1.5}
+.brm{fill:none;stroke:var(--more);stroke-width:1.5}
+.brc{fill:none;stroke:var(--cut);stroke-width:1.5}
+.hlr{fill:color-mix(in srgb,var(--more) 13%,transparent)}
+.book{background-color:var(--paper);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);background-size:100% 32px,8px 8px,8px 8px;border:2px solid var(--line);border-left:3px solid color-mix(in srgb,var(--cut) 55%,transparent);border-radius:6px 16px 16px 6px;padding:16px 18px 20px 22px;font:21px/32px "Patrick Hand","Be Vietnam Pro",cursive;color:var(--pen);min-height:320px}
+.book p{margin:0 0 8px}
+.book .de{color:var(--ink);font:15px/32px "Be Vietnam Pro",sans-serif}
+.book h3{font:24px/32px "Patrick Hand",cursive;text-align:center;text-decoration:underline;margin:8px 0}
+.ln{padding:0 8px;border-radius:8px;margin:0 -8px 6px}
+.ln.now{background:color-mix(in srgb,var(--more) 16%,transparent)}
+.ln .ex{padding-left:2.2em;white-space:nowrap;overflow-x:auto}
+.ln input{font:21px "Patrick Hand",cursive;width:3.4em;min-height:36px;padding:0 6px;border:2px solid var(--pen);border-radius:8px;background:var(--card);color:var(--pen);text-align:center}
+.chk{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:4px 0 6px 2.2em;font:15px/1.4 "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.chk button{min-height:40px;font-size:15px}
+.ok{padding-left:2.2em;font:600 15px/1.6 "Be Vietnam Pro",sans-serif;color:var(--same)}
+.ds{margin-top:8px!important}
+.hint{font:15px/1.6 "Be Vietnam Pro",sans-serif;color:var(--soft)}
+#waitmsg{display:none;position:absolute;inset:80px 0 auto;margin:0 auto;max-width:26em;text-align:center;padding:18px;border-radius:16px;background:var(--card);border:2px solid var(--pen);font-weight:600;z-index:3}
+#board.wait #waitmsg{display:block}
+#board.wait .grid,#board.wait .ctl{opacity:.2;pointer-events:none}
+.foot{color:var(--soft);font-size:14px;padding-top:0}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.nav{position:sticky;top:0;border-bottom:2px solid var(--line)}}
+@media(max-width:720px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.orow{grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:6px}.ic{width:26px;height:20px}.g5{gap:3px;padding:2px 4px}.fr>.k{width:100%}.book{font-size:19px}#cap{font-size:21px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-keo" viewBox="0 0 40 30"><path d="M3 7L13 15L3 23ZM37 7L27 15L37 23Z" fill="currentColor" opacity=".7"/><ellipse cx="20" cy="15" rx="10" ry="8" fill="currentColor"/><path d="M16 8.5q3 6.5 0 13M22.5 7.5q3 7.5 0 15" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none"/><ellipse cx="16.5" cy="10.5" rx="3" ry="1.6" fill="#fff" opacity=".55"/></symbol>
+<symbol id="i-qua" viewBox="0 0 40 30"><path d="M20 9q2-5 5-6" stroke="#7a4f2a" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="6" rx="4.5" ry="2.2" transform="rotate(-25 26 6)" fill="#3aa655"/><circle cx="20" cy="18" r="10" fill="currentColor"/><circle cx="16" cy="14" r="2.6" fill="#fff" opacity=".5"/></symbol>
+<symbol id="i-hoa" viewBox="0 0 40 30"><g fill="currentColor"><circle cx="20" cy="8.5" r="5"/><circle cx="26.2" cy="13" r="5"/><circle cx="23.8" cy="20.3" r="5"/><circle cx="16.2" cy="20.3" r="5"/><circle cx="13.8" cy="13" r="5"/></g><circle cx="20" cy="15" r="3.8" fill="#ffd23f"/></symbol>
+<symbol id="i-bi" viewBox="0 0 40 30"><circle cx="20" cy="15" r="11" fill="currentColor"/><path d="M12 19a9 9 0 0 0 15 3" stroke="#000" stroke-opacity=".18" stroke-width="3" fill="none"/><circle cx="16" cy="11" r="3" fill="#fff" opacity=".6"/></symbol>
+<symbol id="i-sach" viewBox="0 0 40 30"><rect x="11" y="3" width="18" height="24" rx="2" fill="currentColor"/><rect x="11" y="3" width="4" height="24" fill="#000" opacity=".18"/><rect x="18" y="8" width="8" height="3" rx="1" fill="#fff" opacity=".7"/></symbol>
+<symbol id="i-but" viewBox="0 0 40 30"><rect x="7" y="11" width="22" height="8" fill="currentColor"/><path d="M29 11L37 15L29 19Z" fill="#f2c48d"/><path d="M34.5 13.7L37 15L34.5 16.3Z" fill="#333"/><rect x="3" y="11" width="4" height="8" rx="1" fill="#ff9fb0"/></symbol>
+<symbol id="i-khac" viewBox="0 0 40 30"><circle cx="20" cy="15" r="9" fill="currentColor"/><circle cx="17" cy="12" r="2.4" fill="#fff" opacity=".5"/></symbol>
+</defs></svg>
+
+<header class="band top"><div class="wrap">
+  <div class="intro">
+    <h1>Minh họa bài toán</h1>
+    <p>Gõ một bài toán có lời văn. Trang vẽ hình đồ vật và sơ đồ đoạn thẳng, rồi giải từng bước để bố mẹ chỉ cho con.</p>
+  </div>
+  <form id="ask">
+    <label for="de">Đề bài</label>
+    <textarea id="de" rows="3"></textarea>
+    <div class="row"><button id="go" class="pri" type="button">Minh họa</button><span id="stat" role="status"></span></div>
+    <div class="chips" id="chips"><span>Đề mẫu:</span></div>
+  </form>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <details id="ed" class="panel">
+    <summary><b>Trang hiểu đề là:</b><span id="sum"></span><span class="ed">Sửa đề</span></summary>
+    <div id="edf"></div>
+    <div class="edbar"><button id="draw" class="pri" type="button">Vẽ</button><span id="ederr" role="status"></span></div>
+  </details>
+
+  <section id="board" aria-label="Minh họa và bài giải">
+    <div class="nav">
+      <h2 id="cap"></h2>
+      <div class="ctl">
+        <button id="prev" type="button">‹ Bước trước</button>
+        <span id="pos"></span>
+        <button id="next" class="pri" type="button">Bước tiếp ›</button>
+        <label class="sw" for="try"><input type="checkbox" id="try"> Con thử làm</label>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="pic">
+        <div id="stage" class="stage" hidden>
+          <div class="hint3d"><span>Kéo ngang để xoay</span><button id="reset3d" type="button">Nhìn lại từ đầu</button></div>
+        </div>
+        <div id="objs" class="objs"></div>
+        <div id="legend" class="legend"></div>
+        <div class="fig" id="figbox"><svg id="dia" role="img" aria-label="Sơ đồ đoạn thẳng"></svg></div>
+      </div>
+      <div class="book" id="book"></div>
+    </div>
+    <p id="waitmsg">Xem lại khung “Trang hiểu đề là” ở trên, sửa nếu cần, rồi bấm Vẽ.</p>
+  </section>
+</div></main>
+<p class="band foot"><span class="wrap" style="display:block">Phép tính do trang tự tính; Claude chỉ giúp đọc đề (không có Claude thì trang tự đọc đề viết theo khuôn). Dạng hỗ trợ: hơn/kém rồi tính, tổng và hiệu (2 hoặc 3 người).</span></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const HINH={keo:'Kẹo',qua:'Quả',hoa:'Bông hoa',bi:'Viên bi',sach:'Quyển sách, vở',but:'Bút',khac:'Hình tròn'};
+const NW=['','Một','Hai','Ba'];
+const EX=[
+ {c:'Kẹo của anh em',t:'Anh có 15 cái kẹo, em hơn anh 5 cái kẹo. Hỏi tổng số kẹo của hai anh em?',p:{dang:'hon_kem',nguoi:['anh','em'],do_vat:'kẹo',don_vi:'cái',hinh:'keo',ten_nhom:'hai anh em',biet:{nguoi:0,so:15},quan_he:[{nguoi:1,so_voi:0,loai:'hon',so:5}],hoi:'tong'}},
+ {c:'Táo của Hà',t:'Lan có 12 quả táo, Hà có ít hơn Lan 4 quả. Hỏi Hà có mấy quả táo?',p:{dang:'hon_kem',nguoi:['Lan','Hà'],do_vat:'táo',don_vi:'quả',hinh:'qua',ten_nhom:'hai bạn',biet:{nguoi:0,so:12},quan_he:[{nguoi:1,so_voi:0,loai:'kem',so:4}],hoi:'mot_nguoi',hoi_nguoi:1}},
+ {c:'Bi của ba người',t:'Anh có 15 viên bi, em hơn anh 5 viên, chị kém em 3 viên. Hỏi cả ba người có bao nhiêu viên bi?',p:{dang:'hon_kem',nguoi:['anh','em','chị'],do_vat:'bi',don_vi:'viên',hinh:'bi',ten_nhom:'ba người',biet:{nguoi:0,so:15},quan_he:[{nguoi:1,so_voi:0,loai:'hon',so:5},{nguoi:2,so_voi:1,loai:'kem',so:3}],hoi:'tong'}},
+ {c:'Tổng 30 cái kẹo',t:'Hai anh em có 30 cái kẹo, anh nhiều hơn em 4 cái. Hỏi mỗi người có bao nhiêu cái kẹo?',p:{dang:'tong_hieu',nguoi:['anh','em'],do_vat:'kẹo',don_vi:'cái',hinh:'keo',ten_nhom:'hai anh em',tong:30,quan_he:[{nguoi:0,so_voi:1,loai:'hon',so:4}],hoi:'moi_nguoi'}},
+ {c:'Hoa của ba bạn',t:'Ba bạn có 60 bông hoa. Bình hơn An 5 bông, Chi hơn Bình 5 bông. Hỏi mỗi bạn có mấy bông hoa?',p:{dang:'tong_hieu',nguoi:['An','Bình','Chi'],do_vat:'hoa',don_vi:'bông',hinh:'hoa',ten_nhom:'ba bạn',tong:60,quan_he:[{nguoi:1,so_voi:0,loai:'hon',so:5},{nguoi:2,so_voi:1,loai:'hon',so:5}],hoi:'moi_nguoi'}}
+];
+let P=null,S=null,cur=0,tryMode=false,solved=[],fb=[],deText='',sampler=null,pend=null,pendText='',scene3d=null;
+
+/* ---------- đọc và kiểm tra "đề đã hiểu" ---------- */
+function norm(r){
+  if(!r||typeof r!=='object') return {err:'Không đọc được đề.'};
+  if(r.dang==='khong_ho_tro') return {err:'Trang chưa minh họa được đề này'+(r.ly_do?': '+String(r.ly_do).slice(0,160):'.'),unsupported:true};
+  if(r.dang!=='hon_kem'&&r.dang!=='tong_hieu') return {err:'Không nhận ra dạng toán.'};
+  const str=(v,d)=>String(v==null?d:v).trim().slice(0,30)||d;
+  const nguoi=(Array.isArray(r.nguoi)?r.nguoi:[]).map(x=>str(x,'')).filter(Boolean).slice(0,3);
+  const n=nguoi.length;
+  if(n<2) return {err:'Đề cần có 2 hoặc 3 người.'};
+  const num=v=>{const x=Number(v);return Number.isInteger(x)&&x>=0&&x<=9999?x:null};
+  const idx=v=>{const x=Number(v);return v!==''&&v!=null&&Number.isInteger(x)&&x>=0&&x<n?x:null};
+  const qh=(Array.isArray(r.quan_he)?r.quan_he:[]).map(q=>({nguoi:idx(q&&q.nguoi),so_voi:idx(q&&q.so_voi),loai:q&&q.loai==='kem'?'kem':'hon',so:num(q&&q.so)}));
+  if(qh.length<n-1||qh.some(q=>q.nguoi===null||q.so_voi===null||q.so===null)) return {err:'Thiếu câu so sánh hơn/kém giữa các người.'};
+  if(qh.some(q=>q.nguoi===q.so_voi)) return {err:'Một câu so sánh đang so một người với chính họ.'};
+  const p={dang:r.dang,nguoi,do_vat:str(r.do_vat,'đồ vật'),don_vi:str(r.don_vi,''),hinh:HINH[r.hinh]?r.hinh:'khac',ten_nhom:str(r.ten_nhom,''),quan_he:qh,hoi:['tong','moi_nguoi','mot_nguoi'].includes(r.hoi)?r.hoi:'tong',hoi_nguoi:idx(r.hoi_nguoi)};
+  if(p.dang==='hon_kem'){
+    const k=idx(r.biet&&r.biet.nguoi),so=num(r.biet&&r.biet.so);
+    if(k===null||so===null) return {err:'Chưa rõ ai có bao nhiêu.'};
+    p.biet={nguoi:k,so};
+  }else{
+    const t=num(r.tong);
+    if(!t) return {err:'Chưa rõ tổng là bao nhiêu.'};
+    p.tong=t;p.hoi='moi_nguoi';
+  }
+  if(p.hoi==='mot_nguoi'&&p.hoi_nguoi===null) p.hoi='moi_nguoi';
+  return {p};
+}
+const nhom=p=>p.ten_nhom||(p.nguoi.length<3?p.nguoi.join(' và '):p.nguoi.slice(0,-1).join(', ')+' và '+p.nguoi[p.nguoi.length-1]);
+const U=p=>p.don_vi||p.do_vat;
+const qty=(p,v)=>`${v} ${p.don_vi} ${p.do_vat}`.replace(/\s+/g,' ').trim();
+
+/* ---------- máy giải ---------- */
+function spread(p,start,v0){
+  const n=p.nguoi.length,val=Array(n).fill(null),from=Array(n).fill(null),order=[];
+  val[start]=v0;
+  for(let moved=true;moved;){
+    moved=false;
+    for(const q of p.quan_he){
+      const d=q.loai==='hon'?q.so:-q.so,a=q.nguoi,b=q.so_voi;
+      if(val[b]!==null&&val[a]===null){val[a]=val[b]+d;from[a]={ref:b,d};order.push(a);moved=true}
+      else if(val[a]!==null&&val[b]===null){val[b]=val[a]-d;from[b]={ref:a,d:-d};order.push(b);moved=true}
+      else if(val[a]!==null&&val[b]!==null&&val[a]!==val[b]+d) return {err:'Các câu so sánh mâu thuẫn nhau.'};
+    }
+  }
+  const miss=val.findIndex(v=>v===null);
+  if(miss>=0) return {err:`Thiếu thông tin để tính số ${p.do_vat} của ${p.nguoi[miss]}.`};
+  return {val,from,order};
+}
+function fromSegs(val,from,i){
+  const f=from[i],vr=val[f.ref];
+  return f.d>=0?[{n:vr,t:'same'},{n:f.d,t:'more',lab:f.d}]:[{n:vr+f.d,t:'same'},{n:-f.d,t:'cut',lab:-f.d}];
+}
+const relCap=(p,i,f)=>f.d>=0?`${cap(p.nguoi[i])} có bằng ${p.nguoi[f.ref]}, thêm ${f.d} ${U(p)} nữa`:`${cap(p.nguoi[i])} có bằng ${p.nguoi[f.ref]} nhưng bớt đi ${-f.d} ${U(p)}`;
+const relExpr=(val,f)=>f.d>=0?`${val[f.ref]} + ${f.d}`:`${val[f.ref]} − ${-f.d}`;
+
+function solveHK(p){
+  const k=p.biet.nguoi,r=spread(p,k,p.biet.so);
+  if(r.err) return r;
+  const {val,from}=r;let order=r.order;
+  const bad=val.findIndex(v=>v<0);
+  if(bad>=0) return {err:`Số ${p.do_vat} của ${p.nguoi[bad]} ra số âm (${val[bad]}). Đề có thể sai số.`};
+  if(p.hoi==='mot_nguoi'){if(p.hoi_nguoi===k) p.hoi='moi_nguoi';else order=order.slice(0,order.indexOf(p.hoi_nguoi)+1)}
+  const seg=i=>i===k?[{n:val[k],t:'same'}]:fromSegs(val,from,i);
+  const known=new Set([k]),total=sum(val),UN=`(${U(p)})`,T=p.hoi==='tong';
+  const view=(hl,tot)=>({
+    objs:p.nguoi.map((x,i)=>({i,label:cap(x),value:known.has(i)?val[i]:'?',segs:known.has(i)?seg(i):null,hl:i===hl})),
+    bars:p.nguoi.map((x,i)=>({label:cap(x),segs:seg(i),top:known.has(i)?val[i]:'?',hl:i===hl})),
+    total:T?{val:tot?total:'?'}:null,otot:T?{label:'Cả '+nhom(p),val:tot?total:'?'}:null});
+  const steps=[{cap:'Đề bài vẽ thành hình',line:null,view:view(-1,false)}];
+  for(const i of order){
+    known.add(i);
+    steps.push({cap:relCap(p,i,from[i]),line:{lead:`Số ${p.do_vat} của ${p.nguoi[i]} là:`,expr:relExpr(val,from[i]),ans:val[i],unit:UN},view:view(i,false),target:{row:i}});
+  }
+  if(T) steps.push({cap:'Gom tất cả vào một hộp để tìm tổng',line:{lead:`Tổng số ${p.do_vat} của ${nhom(p)} là:`,expr:val.join(' + '),ans:total,unit:UN},view:{...view(-1,true),merge:true},target:{total:true}});
+  const answer=T?qty(p,total):p.hoi==='mot_nguoi'?qty(p,val[p.hoi_nguoi]):order.map(i=>`${cap(p.nguoi[i])}: ${qty(p,val[i])}`).join('; ');
+  return {steps,answer};
+}
+
+function solveTH(p){
+  const n=p.nguoi.length;
+  let r=spread(p,0,0);
+  if(r.err) return r;
+  let s=0;r.val.forEach((v,i)=>{if(v<r.val[s]) s=i});
+  r=spread(p,s,0);
+  const rel=r.val,from=r.from,order=r.order,sr=sum(rel),Sx=p.tong-sr,UN=`(${U(p)})`;
+  if(Sx<0) return {err:`Tổng ${p.tong} còn nhỏ hơn phần hơn (${sr}). Đề có thể sai số.`};
+  if(Sx%n) return {err:`Bớt phần hơn thì còn ${Sx}, không chia đều được cho ${n} người. Kiểm tra lại các số nhé.`};
+  const x=Sx/n,val=rel.map(v=>v+x),nm=i=>p.nguoi[i];
+  const full=i=>i===s?[{n:x,t:'same'}]:fromSegs(val,from,i);
+  const cutS=i=>rel[i]?[{n:x,t:'same'},{n:rel[i],t:'cut',lab:rel[i]}]:[{n:x,t:'same'}];
+  const pileLab='Cả '+nhom(p);
+  const pile=(segs,v,hl)=>[{i:-1,label:pileLab,value:v,segs,hl}];
+  const bars=(fn,known,hl)=>p.nguoi.map((nmv,i)=>({label:cap(nmv),segs:fn(i),top:known.has(i)?val[i]:'?',hl:i===hl}));
+  const none=new Set(),steps=[];
+  steps.push({cap:`${cap(nhom(p))} có ${qty(p,p.tong)}`,line:null,view:{objs:pile([{n:p.tong,t:'pile'}],p.tong,false),bars:bars(full,none,-1),total:{val:p.tong}}});
+  for(const i of order){
+    if(from[i].ref===s||rel[i]===0) continue;
+    const terms=[];for(let j=i;j!==s;j=from[j].ref) terms.unshift(from[j].d);
+    steps.push({cap:`Tìm xem ${nm(i)} hơn ${nm(s)} bao nhiêu`,line:{lead:`Số ${p.do_vat} của ${nm(i)} nhiều hơn của ${nm(s)} là:`,expr:terms.map((d,k)=>k?(d>=0?` + ${d}`:` − ${-d}`):`${d}`).join(''),ans:rel[i],unit:UN},view:{objs:pile([{n:p.tong,t:'pile'}],p.tong,false),bars:bars(full,none,i),total:{val:p.tong}},target:null});
+  }
+  if(sr>0){
+    const list=order.filter(i=>rel[i]>0).map(i=>rel[i]);
+    steps.push({cap:`Bớt phần hơn đi thì mọi người đều bằng ${nm(s)}`,line:{lead:`${NW[n]} lần số ${p.do_vat} của ${nm(s)} là:`,expr:`${p.tong} − ${list.join(' − ')}`,ans:Sx,unit:UN},view:{objs:pile([{n:Sx,t:'pile'},{n:sr,t:'cut'}],Sx,true),bars:bars(cutS,none,-1),total:{val:Sx}},target:{total:true,pile:true}});
+  }
+  const known=new Set(p.nguoi.map((_,i)=>i).filter(i=>rel[i]===0));
+  const rows=(fn,hl)=>p.nguoi.map((nmv,i)=>({i,label:cap(nmv),value:known.has(i)?val[i]:'?',segs:fn(i),hl:i===hl||(hl==='eq'&&rel[i]===0)}));
+  steps.push({cap:`Chia đều ${Sx} ${U(p)} thành ${n} phần bằng nhau`,line:{lead:sr?`Số ${p.do_vat} của ${nm(s)} là:`:`Số ${p.do_vat} của mỗi người là:`,expr:`${Sx} : ${n}`,ans:x,unit:UN},view:{objs:rows(cutS,'eq'),bars:bars(cutS,known,s),total:{val:Sx}},target:{row:s}});
+  const back=new Set(known);
+  const backs=order.filter(i=>rel[i]>0);
+  backs.forEach((i,k)=>{
+    back.add(i);known.add(i);
+    const fn=j=>back.has(j)?full(j):cutS(j),last=k===backs.length-1;
+    steps.push({cap:`Trả lại phần hơn cho ${nm(i)}`,line:{lead:`Số ${p.do_vat} của ${nm(i)} là:`,expr:relExpr(val,from[i]),ans:val[i],unit:UN},view:{objs:rows(fn,i),bars:bars(fn,known,i),total:last?{val:p.tong}:null},target:{row:i}});
+  });
+  return {steps,answer:p.nguoi.map((nmv,i)=>`${cap(nmv)}: ${qty(p,val[i])}`).join('; ')};
+}
+const solve=p=>p.dang==='hon_kem'?solveHK(p):solveTH(p);
+
+/* ---------- vẽ ---------- */
+function viewNow(){
+  const st=S.steps[cur],v=JSON.parse(JSON.stringify(st.view)),t=st.target;
+  if(tryMode&&!solved[cur]&&t){
+    if(t.row!=null){const o=v.objs.find(o=>o.i===t.row);if(o) o.value='?';v.bars[t.row].top='?'}
+    if(t.total){if(v.total) v.total.val='?';if(v.otot) v.otot.val='?';if(t.pile&&v.objs[0]) v.objs[0].value='?'}
+  }
+  return v;
+}
+const icon=(t,k)=>`<span class="ic t-${t}"${k!=null?` style="--k:${Math.min(k,30)}"`:''}><svg viewBox="0 0 40 30"><use href="#i-${P.hinh}"/></svg></span>`;
+function renderLegend(v){
+  const used=new Set([...v.objs,...v.bars].flatMap(r=>(r.segs||[]).map(s=>s.t)));
+  const L={same:'Phần bằng nhau',more:'Phần hơn',cut:'Phần kém, bớt đi',pile:'Cả nhóm'};
+  $('legend').innerHTML=Object.keys(L).filter(t=>used.has(t)).map(t=>`<span><i class="${t}" style="${t==='cut'?'':`background:var(--${t})`}"></i>${L[t]}</span>`).join('');
+}
+function renderObjs(v){
+  renderLegend(v);
+  const big=Math.max(0,...v.objs.filter(r=>r.segs).map(r=>sum(r.segs.map(s=>s.n))));
+  const tooBig=big>200;
+  $('stage').hidden=!scene3d||big>200;
+  if(tooBig){$('objs').innerHTML=`<p class="note">Số lớn quá để vẽ từng ${esc(P.do_vat)}. Xem sơ đồ đoạn thẳng bên dưới.</p>`;return}
+  const bundle=big>40;
+  const tail=(v.otot&&!v.merge?`<div class="otot">${esc(v.otot.label)}: <b>${esc(v.otot.val)}</b> ${esc(U(P))}</div>`:'')+(bundle?`<p class="note" style="padding:6px 10px;border:0">Mỗi khối có số 10 là 10 ${esc(U(P))}.</p>`:'');
+  if(scene3d){
+    scene3d.show(v,bundle,P.hinh);
+    $('objs').innerHTML=tail;
+    return;
+  }
+  let h=v.objs.map(r=>{
+    let k=0,ic='';
+    if(!r.segs) ic='<span class="unk">?</span>';
+    else for(const s of v.merge?r.segs.filter(s=>s.t!=='cut'):r.segs){
+      if(bundle){for(let j=0;j<Math.floor(s.n/10);j++) ic+=`<span class="bun t-${s.t}"><svg viewBox="0 0 40 30"><use href="#i-${P.hinh}"/></svg>10</span>`;for(let j=0;j<s.n%10;j++) ic+=icon(s.t,r.hl?k++:null)}
+      else for(let j=0;j<s.n;j++) ic+=icon(s.t,r.hl?k++:null);
+    }
+    const parts=ic.match(/<span class="(ic|bun)[ "].*?<\/svg>(10)?<\/span>/g);
+    if(parts) ic=parts.reduce((out,x,j)=>out+(j%5?'':'<span class="g5">')+x+(j%5===4||j===parts.length-1?'</span>':''),'');
+    return `<div class="orow${r.hl?' hl':''}"><div class="olab"><b>${esc(r.label)}</b><span class="val">${esc(r.value)}</span></div><div class="icons">${ic}</div></div>`;
+  }).join('');
+  if(v.merge) h=`<div class="gom">${h}<div class="otot">${esc(v.otot.label)}: <b>${esc(v.otot.val)}</b> ${esc(U(P))}</div></div>`;
+  $('objs').innerHTML=h+tail;
+}
+
+/* ---------- cảnh 3D (three.js); không chạy được thì dùng hình phẳng ở trên ---------- */
+function make3d(){
+  const T=window.THREE,stage=$('stage');
+  if(!T) return null;
+  let ren;
+  try{ren=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return null}
+  ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const cv=ren.domElement;stage.prepend(cv);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,500),V=(x,y,z)=>new T.Vector3(x,y,z);
+  scene.add(new T.HemisphereLight(0xffffff,0x8878aa,.75));
+  const sun=new T.DirectionalLight(0xffffff,.55);sun.position.set(-4,9,6);scene.add(sun);
+  const still=window.matchMedia('(prefers-reduced-motion:reduce)');
+  const probe=document.createElement('i');probe.hidden=true;stage.append(probe);
+  const css=n=>{probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
+  const mat=o=>new T.MeshPhongMaterial({shininess:70,specular:0x333333,...o});
+  const M={same:mat(),more:mat(),pile:mat(),cut:mat({transparent:true,opacity:.3,depthWrite:false})};
+  const F={pad:mat({shininess:5}),white:mat({color:0xffffff}),yellow:mat({color:0xffd23f}),brown:mat({color:0x7a4f2a}),leaf:mat({color:0x3aa655}),wood:mat({color:0xf2c48d}),pink:mat({color:0xff9fb0}),
+    shadow:new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.16,depthWrite:false}),ring:new T.MeshBasicMaterial({transparent:true,opacity:.85}),tray:mat({shininess:5}),trayHl:mat({shininess:5}),
+    wall:mat(),wash:new T.MeshBasicMaterial({transparent:true,opacity:.24,depthWrite:false})};
+  const tex={};
+  for(const t of Object.keys(M)){const c=document.createElement('canvas');c.width=c.height=128;tex[t]={c,m:new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:t==='cut',opacity:t==='cut'?.45:1})}}
+  function colors(){
+    for(const t of Object.keys(M)){
+      const col=css(t);M[t].color.set(col);
+      const x=tex[t].c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,128,128);x.fillStyle='#fff';x.font='700 76px "Baloo 2",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('10',64,70);
+      tex[t].m.map.needsUpdate=true;
+    }
+    F.wall.color.set(css('pile'));F.wash.color.set(css('pile'));
+    F.ring.color.set(css('cut'));F.pad.color.set(css('card'));F.tray.color.set(css('grid2'));F.trayHl.color.set(css('more')).lerp(new T.Color(css('bg')),.72);
+  }
+  const G={ball:new T.SphereGeometry(.34,20,14),dot:new T.SphereGeometry(.17,12,10),cone:new T.ConeGeometry(.2,.26,10),stem:new T.CylinderGeometry(.035,.035,.22,6),
+    box:new T.BoxGeometry(1,1,1),pen:new T.CylinderGeometry(.13,.13,.58,12),tip:new T.ConeGeometry(.13,.18,12),flat:new T.CircleGeometry(.36,20),ring:new T.RingGeometry(.36,.44,24)};
+  function part(g,m,role,x,y,z){const o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.userData.role=role;return o}
+  function build(hinh,bundle){
+    const g=new T.Group(),body=new T.Group();
+    const add=(geo,m,x,y,z)=>{const o=part(geo,m||M.same,m?'fixed':'main',x,y,z);body.add(o);return o};
+    if(bundle){
+      const o=new T.Mesh(G.box,[M.same,M.same,tex.same.m,M.same,M.same,M.same]);o.scale.set(.84,.62,.84);o.position.y=.31;o.userData.role='bundle';body.add(o);
+    }else if(hinh==='keo'){
+      add(G.ball,null,0,.28,0).scale.set(.9,.75,.75);
+      for(const d of [-1,1]){const c=add(G.cone,null,d*.38,.28,0);c.rotation.z=d*Math.PI/2}
+    }else if(hinh==='qua'){
+      add(G.ball,null,0,.34,0);add(G.stem,F.brown,0,.74,0).rotation.z=-.3;add(G.dot,F.leaf,.16,.74,0).scale.set(1,.25,.6);
+    }else if(hinh==='hoa'){
+      for(let i=0;i<5;i++){const a=i*Math.PI*2/5;add(G.dot,null,Math.sin(a)*.24,.16,Math.cos(a)*.24).scale.set(1.25,.6,1.25)}
+      add(G.dot,F.yellow,0,.23,0).scale.set(.95,.8,.95);
+    }else if(hinh==='sach'){
+      add(G.box,null,0,.12,0).scale.set(.58,.24,.76);add(G.box,F.white,.03,.12,0).scale.set(.57,.15,.7);add(G.box,F.white,0,.245,-.14).scale.set(.34,.02,.14);
+    }else if(hinh==='but'){
+      add(G.pen,null,0,.14,0).rotation.x=Math.PI/2;add(G.tip,F.wood,0,.14,.38).rotation.x=Math.PI/2;add(G.pen,F.pink,0,.14,-.34).scale.set(1,.18,1);body.children[2].rotation.x=Math.PI/2;
+    }else add(G.ball,null,0,.34,0);
+    const sh=part(G.flat,F.shadow,'shadow',0,.012,0),ring=part(G.ring,F.ring,'ring',0,.02,0);
+    sh.rotation.x=ring.rotation.x=-Math.PI/2;ring.visible=false;
+    g.add(sh,ring,body);g.userData={body,ring,sh,bundle};
+    return g;
+  }
+  function paint(o,t){
+    o.userData.t=t;
+    o.userData.body.traverse(c=>{
+      if(c.userData.role==='fixed') c.material=t==='cut'?M.cut:(c.userData.base||=c.material);
+      if(c.userData.role==='main') c.material=M[t];
+      if(c.userData.role==='bundle') c.material=[M[t],M[t],tex[t].m,M[t],M[t],M[t]];
+    });
+    o.userData.ring.visible=t==='cut';o.userData.sh.visible=t!=='cut';
+  }
+
+  let items=[],leaving=[],trays=[],labels=[],box={w:11,z0:-3,z1:3},az=0,el=.98,raf=0,hinhNow='',gom=null,wasMerge=false;
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const bounce=p=>{const n=7.5625,d=2.75;return p<1/d?n*p*p:p<2/d?n*(p-=1.5/d)*p+.75:p<2.5/d?n*(p-=2.25/d)*p+.9375:n*(p-=2.625/d)*p+.984375};
+  const smooth=p=>p*p*(3-2*p);
+
+  function camera(){
+    const W=stage.clientWidth,H=stage.clientHeight;
+    if(!W||!H) return false;
+    cam.aspect=W/H;cam.updateProjectionMatrix();
+    const th=Math.tan(cam.fov*Math.PI/360),tw=th*cam.aspect;
+    const dir=V(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),right=V(Math.cos(az),0,-Math.sin(az)),up=dir.clone().cross(right);
+    const mid=V(0,0,(box.z0+box.z1)/2);
+    let dist=4;
+    for(const x of [-box.w/2,box.w/2]) for(const y of [0,.8]) for(const z of [box.z0,box.z1]){
+      const p=V(x,y,z).sub(mid),near=p.dot(dir);
+      dist=Math.max(dist,Math.abs(p.dot(right))/tw+near,Math.abs(p.dot(up))/th+near);
+    }
+    cam.position.copy(dir.multiplyScalar(dist*1.02).add(mid));cam.lookAt(mid);
+    return true;
+  }
+  function draw(){
+    if(!camera()) return;
+    ren.render(scene,cam);
+    const W=stage.clientWidth,H=stage.clientHeight;
+    for(const l of labels){
+      let p=l.pos.clone().project(cam),end=0;
+      const q=l.alt.clone().project(cam);
+      if(q.y>p.y+.04){p=q;end=l.el.offsetWidth}
+      if(l.mid){p=l.pos.clone().project(cam);end=l.el.offsetWidth/2}
+      const x=clamp((p.x+1)/2*W-end,4,Math.max(4,W-l.el.offsetWidth-4)),y=clamp((1-p.y)/2*H+(l.mid?l.el.offsetHeight+4:0),l.el.offsetHeight,H);
+      l.el.style.transform=`translate(${x}px,${y}px) translateY(-100%)`;
+    }
+  }
+  function tick(){
+    raf=0;
+    const now=performance.now();let busy=false;
+    for(const it of items){
+      const a=it.a;if(!a) continue;
+      const p=clamp((now-a.start)/a.dur,0,1),u=it.o.userData;
+      if(a.mode==='drop'){it.o.visible=now>=a.start;u.body.position.y=(1-bounce(p))*3.2;it.o.position.copy(it.to)}
+      else if(a.mode==='move'){it.o.position.lerpVectors(a.from,it.to,smooth(p));u.body.position.y=Math.sin(Math.PI*p)*1.4}
+      else u.body.position.y=Math.sin(Math.PI*p)*.55;
+      if(p<1) busy=true;
+      else{
+        it.a=null;u.body.position.y=0;
+        if(it.t!==u.t){paint(it.o,it.t);it.a={mode:'hop',start:now,dur:520};busy=true}
+      }
+    }
+    leaving=leaving.filter(l=>{
+      const p=clamp((now-l.start)/650,0,1);
+      l.o.userData.body.position.y=p*p*4;l.o.scale.setScalar(Math.max(.01,1-p));
+      if(p<1){busy=true;return true}
+      scene.remove(l.o);return false;
+    });
+    if(gom&&pour(now)) busy=true;
+    draw();
+    if(busy) raf=requestAnimationFrame(tick);
+  }
+  const run=()=>{if(!raf) raf=requestAnimationFrame(tick)};
+  /* hộp gom: màu đổ từ sau ra trước rồi thành hộp dựng lên, đồ vật của mỗi người vẫn ở khay riêng */
+  function pour(now){
+    const p=clamp((now-gom.start)/900,0,1),q=clamp((now-gom.start-700)/450,0,1),len=Math.max(.01,gom.len*smooth(p));
+    gom.wash.scale.z=len;gom.wash.position.z=gom.z0+len/2;
+    for(const w of gom.walls){w.scale.y=Math.max(.01,.42*smooth(q));w.position.y=w.scale.y/2-.12}
+    return q<1;
+  }
+
+  function clear(){
+    for(const it of [...items,...leaving]) scene.remove(it.o);
+    items=[];leaving=[];wasMerge=false;
+  }
+  function show(v,bundle,hinh){
+    if(hinh!==hinhNow){clear();hinhNow=hinh}
+    const unitsOf=r=>{
+      const out=[];
+      for(const s of r.segs||[]){
+        if(bundle) for(let j=0;j<Math.floor(s.n/10);j++) out.push({t:s.t,b:true});
+        for(let j=0;j<(bundle?s.n%10:s.n);j++) out.push({t:s.t,b:false});
+      }
+      return out.map((u,k)=>({...u,key:r.i+':'+(u.b?'b':'s')+k}));
+    };
+    const rows=v.objs.map(r=>({label:r.label,value:r.value,units:unitsOf(r).filter(u=>!(v.merge&&u.t==='cut')),hl:r.hl}));
+    gom=null;
+    for(const t of trays) scene.remove(t);
+    trays=[];
+    for(const l of labels) l.el.remove();
+    labels=[];
+    const PER=stage.clientWidth<380&&Math.max(...rows.map(r=>r.units.length))<=25?5:10;
+    const STEP=1.35,G5=1.1,LINE=1.4,GAP=1.2,colX=c=>c*STEP+Math.floor(c/5)*G5,span=colX(PER-1);
+    const depths=rows.map(r=>Math.max(1,Math.ceil(r.units.length/PER))*LINE+.2),all=sum(depths)+GAP*(rows.length-1);
+    const width=span+1.8;
+    let z=-all/2;
+    const slots=[];
+    rows.forEach((r,ri)=>{
+      const d=depths[ri],tray=new T.Mesh(G.box,r.hl?F.trayHl:F.tray);
+      tray.scale.set(width,.14,d);tray.position.set(0,-.07,z+d/2);scene.add(tray);trays.push(tray);
+      const lab=document.createElement('div');lab.className='lab3'+(r.hl?' hl':'');
+      const b=document.createElement('b'),s=document.createElement('span');b.textContent=r.label;s.textContent=r.value;lab.append(b,s);stage.append(lab);
+      const ly=bundle?.75:.15,lz=z-(bundle?.15:0);
+      labels.push({el:lab,pos:V(-width/2,ly,lz),alt:V(width/2,ly,lz)});
+      r.units.forEach((u,k)=>{
+        const c=k%PER,x=colX(c)-span/2,zz=z+.1+LINE/2+Math.floor(k/PER)*LINE;
+        if(k%5===0){
+          const pad=new T.Mesh(G.box,F.pad);
+          pad.scale.set(4*STEP+1.25,.016,1.18);pad.position.set(x+2*STEP,0,zz);scene.add(pad);trays.push(pad);
+        }
+        slots.push({...u,pos:V(x,0,zz),hl:r.hl||!!v.merge});
+      });
+      z+=d+GAP;
+    });
+    box={w:width+.3,z0:-all/2-(bundle?1.8:1),z1:all/2+.1};
+    if(v.merge){
+      const hw=width/2+.4,z0=-all/2-(bundle?1.2:.8),z1=all/2+.4,len=z1-z0;
+      const mesh=(m,sx,sy,sz,x,y,zz)=>{const o=new T.Mesh(G.box,m);o.scale.set(sx,sy,sz);o.position.set(x,y,zz);scene.add(o);trays.push(o);return o};
+      const wash=mesh(F.wash,2*hw,.01,len,0,.02,(z0+z1)/2);
+      const walls=[mesh(F.wall,2*hw,.42,.16,0,.09,z0),mesh(F.wall,2*hw,.42,.16,0,.09,z1),mesh(F.wall,.16,.42,len,-hw,.09,(z0+z1)/2),mesh(F.wall,.16,.42,len,hw,.09,(z0+z1)/2)];
+      gom={wash,walls,z0,len,start:wasMerge||still.matches?-1e6:performance.now()+250};
+      pour(performance.now());
+      const lab=document.createElement('div');lab.className='lab3 tot';
+      const b=document.createElement('b'),s=document.createElement('span');b.textContent=v.otot.label;s.textContent=v.otot.val;lab.append(b,s);stage.append(lab);
+      labels.push({el:lab,mid:true,pos:V(0,0,z1),alt:V(0,0,z1)});
+      box={w:2*hw+.3,z0:z0-.5,z1:z1+1.3};
+    }
+    wasMerge=!!v.merge;
+    stage.style.height=clamp(Math.round(stage.clientWidth*(all+(v.merge?3.4:1.6))/width*.92),280,v.merge?560:520)+'px';
+    ren.setSize(stage.clientWidth,stage.clientHeight,false);
+
+    const now=performance.now(),old=new Map(items.map(it=>[it.key,it])),next=[],quiet=still.matches;
+    const take=slot=>{const it=old.get(slot.key);if(it&&it.o.userData.bundle===slot.b){old.delete(slot.key);return it}return null};
+    const pairs=slots.map(sl=>[sl,take(sl)]);
+    const spare=[...old.values()];
+    let fresh=0,wave=0;
+    for(const pr of pairs){
+      const sl=pr[0];
+      if(!pr[1]){const i=spare.findIndex(it=>it.o.userData.bundle===sl.b);if(i>=0) pr[1]=spare.splice(i,1)[0]}
+      let it=pr[1];
+      if(!it){
+        it={o:build(hinh,sl.b)};scene.add(it.o);
+        paint(it.o,sl.t==='cut'?'same':sl.t);
+        it.o.position.copy(sl.pos);it.o.visible=quiet;
+        it.a={mode:'drop',start:now+(sl.t==='more'?420:0)+Math.min(fresh++,60)*28,dur:620};
+      }else if(it.o.position.distanceToSquared(sl.pos)>.01){
+        it.o.visible=true;it.o.userData.body.position.y=0;
+        it.a={mode:'move',from:it.o.position.clone(),start:now+Math.min(wave++,60)*12,dur:750};
+        if(sl.t!=='cut') paint(it.o,sl.t);
+      }else if(it.t!==sl.t||(sl.hl&&!it.hl)){
+        it.o.visible=true;
+        it.a={mode:'hop',start:now+Math.min(wave++,60)*24,dur:520};
+        if(sl.t!=='cut') paint(it.o,sl.t);
+      }
+      it.key=sl.key;it.t=sl.t;it.to=sl.pos;it.hl=sl.hl;
+      if(quiet){it.a=null;it.o.visible=true;it.o.position.copy(sl.pos);it.o.userData.body.position.y=0;paint(it.o,sl.t)}
+      next.push(it);
+    }
+    for(const it of spare){
+      if(quiet) scene.remove(it.o);
+      else{it.o.visible=true;leaving.push({o:it.o,start:now})}
+    }
+    items=next;
+    draw();run();
+  }
+
+  let drag=null;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az,el};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    az=clamp(drag.az-(e.clientX-drag.x)*.006,-.55,.55);
+    if(e.pointerType==='mouse') el=clamp(drag.el+(e.clientY-drag.y)*.006,.62,1.45);
+    draw();
+  });
+  cv.addEventListener('pointerup',()=>{drag=null});
+  cv.addEventListener('pointercancel',()=>{drag=null});
+  $('reset3d').onclick=()=>{az=0;el=.98;draw()};
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();stage.hidden=true;scene3d=null;if(S) render()});
+  const resize=()=>{if(stage.clientWidth){ren.setSize(stage.clientWidth,stage.clientHeight,false);draw()}};
+  const ro3=new ResizeObserver(resize);ro3.observe(stage);
+  const retheme=()=>{colors();draw()};
+  new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',retheme);
+  if(document.fonts) document.fonts.ready.then(retheme);
+  colors();
+  return {show,clear,state:()=>({items:items.length,types:items.reduce((a,i)=>(a[i.t]=(a[i.t]||0)+1,a),{}),labels:labels.map(l=>l.el.textContent),az,moving:items.filter(i=>i.a).length})};
+}
+function brace(x1,x2,y,dir){
+  const m=(x1+x2)/2,r=Math.max(1,Math.min(6,(x2-x1)/4))*dir;
+  return `M${x1} ${y}q0 ${-r} ${Math.abs(r)} ${-r}H${m-Math.abs(r)}q${Math.abs(r)} 0 ${Math.abs(r)} ${-r}q0 ${r} ${Math.abs(r)} ${r}H${x2-Math.abs(r)}q${Math.abs(r)} 0 ${Math.abs(r)} ${r}`;
+}
+function drawDia(){
+  const s=$('dia');
+  if(!S){s.innerHTML='';return}
+  const v=viewNow(),W=s.clientWidth,nar=W<520,rows=v.bars;
+  const L=nar?60:92,R=v.total?(nar?56:104):24,rh=80;
+  const max=Math.max(1,...rows.map(r=>sum(r.segs.map(g=>g.n)))),k=(W-L-R)/max;
+  let h=`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--cut);stroke-width:2"/></pattern></defs>`;
+  rows.forEach((r,i)=>{
+    const y0=8+i*rh,yb=y0+30,bh=16;
+    if(r.hl) h+=`<rect class="hlr" x="0" y="${y0}" width="${W}" height="${rh-4}" rx="12"/>`;
+    const nm=nar&&r.label.length>6?r.label.slice(0,5)+'.':r.label;
+    h+=`<text x="${L-12}" y="${yb+bh/2+6}" text-anchor="end" font-size="16" font-weight="700">${esc(nm)}</text>`;
+    let x=L;const ticks=[x];
+    for(const g of r.segs){
+      const w=g.n*k;
+      if(w>0) h+=`<rect class="s-${g.t}" x="${x}" y="${yb}" width="${w}" height="${bh}"/>`;
+      if(g.lab!=null&&w>0){
+        h+=`<path class="${g.t==='cut'?'brc':'brm'}" d="${brace(x,x+w,yb+bh+4,-1)}"/>`;
+        h+=`<text x="${x+w/2}" y="${yb+bh+26}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--${g.t==='cut'?'cut':'more'})">${esc(g.lab)}</text>`;
+      }
+      x+=w;ticks.push(x);
+    }
+    h+=ticks.map(t=>`<line class="tk" x1="${t}" x2="${t}" y1="${yb-5}" y2="${yb+bh+5}"/>`).join('');
+    const end=r.segs.filter(g=>g.t!=='cut').reduce((a,g)=>a+g.n*k,L);
+    if(end>L){h+=`<path class="br" d="${brace(L,end,yb-4,1)}"/><text x="${(L+end)/2}" y="${yb-16}" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--pen)">${esc(r.top)}</text>`}
+  });
+  if(v.total){
+    const x=L+max*k+10,y1=8+30-2,y2=8+(rows.length-1)*rh+30+18,m=(y1+y2)/2,r=6;
+    h+=`<path class="br" d="M${x} ${y1}q${r} 0 ${r} ${r}V${m-r}q0 ${r} ${r} ${r}q${-r} 0 ${-r} ${r}V${y2-r}q0 ${r} ${-r} ${r}"/>`;
+    h+=`<text x="${x+2*r+6}" y="${m+6}" font-size="17" font-weight="700" style="fill:var(--pen)">${esc(v.total.val)}${nar?'':' '+esc(U(P))}</text>`;
+  }
+  s.innerHTML=h;
+}
+const ro=new ResizeObserver(()=>drawDia());
+ro.observe($('dia'));
+
+function renderBook(){
+  let h=`<p class="de"><b>Đề bài.</b> ${esc(deText)}</p><h3>Bài giải</h3>`;
+  for(let i=1;i<=cur;i++){
+    const st=S.steps[i],l=st.line;if(!l) continue;
+    const now=i===cur,ask=now&&tryMode&&!solved[i];
+    h+=`<div class="ln${now?' now':''}"><div>${esc(l.lead)}</div><div class="ex">${esc(l.expr)} = ${ask?'<input id="ans" inputmode="numeric" autocomplete="off" aria-label="Kết quả phép tính">':`<b>${l.ans}</b>`} ${esc(l.unit)}</div>`;
+    if(ask) h+=`<div class="chk"><button id="chk" type="button">Kiểm tra</button><span id="fbk" role="status">${esc(fb[i]||'')}</span></div>`;
+    else if(now&&fb[i]) h+=`<div class="ok">${esc(fb[i])}</div>`;
+    h+='</div>';
+  }
+  if(cur===S.steps.length-1&&!(tryMode&&!solved[cur])) h+=`<p class="ds"><u>Đáp số</u>: ${esc(S.answer)}</p>`;
+  if(cur===0) h+=`<p class="hint">Bấm “Bước tiếp” để giải từng bước. Bật “Con thử làm” để con tự điền kết quả.</p>`;
+  $('book').innerHTML=h;
+  const a=$('ans');
+  if(a){$('chk').onclick=check;a.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}}}
+}
+function check(){
+  const a=$('ans'),l=S.steps[cur].line,v=parseInt(a.value.replace(/\D/g,''),10);
+  if(v===l.ans){solved[cur]=true;fb[cur]='Đúng rồi, con giỏi quá!';render();$('next').focus()}
+  else{fb[cur]=a.value.trim()?'Chưa đúng. Con nhìn lại hình, đếm rồi tính lại nhé.':'Con điền kết quả vào ô trống nhé.';$('fbk').textContent=fb[cur];a.select()}
+}
+function render(){
+  const st=S.steps[cur],v=viewNow(),n=S.steps.length;
+  $('cap').textContent=st.cap;
+  $('pos').textContent=cur===0?'Đề bài':`Bước ${cur}/${n-1}`;
+  $('prev').disabled=cur===0;$('next').disabled=cur===n-1;
+  renderObjs(v);
+  $('figbox').style.height=(v.bars.length*80+12)+'px';
+  drawDia();
+  renderBook();
+}
+function go(d){if(!S) return;const c=Math.max(0,Math.min(S.steps.length-1,cur+d));if(c!==cur){cur=c;render()}}
+$('prev').onclick=()=>go(-1);
+$('next').onclick=()=>go(1);
+$('try').onchange=e=>{tryMode=e.target.checked;render()};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,summary')) return;if(e.key==='ArrowRight') go(1);if(e.key==='ArrowLeft') go(-1)});
+
+/* ---------- khung "Trang hiểu đề là" ---------- */
+function summary(p){
+  const parts=[];
+  if(p.dang==='hon_kem') parts.push(`${cap(p.nguoi[p.biet.nguoi])} có ${qty(p,p.biet.so)}`);
+  else parts.push(`${cap(nhom(p))} có ${qty(p,p.tong)}`);
+  for(const q of p.quan_he) parts.push(`${cap(p.nguoi[q.nguoi])} ${q.loai==='hon'?'hơn':'kém'} ${p.nguoi[q.so_voi]} ${q.so}`);
+  parts.push('Hỏi: '+(p.dang==='tong_hieu'||p.hoi==='moi_nguoi'?'mỗi người':p.hoi==='tong'?'tổng':p.nguoi[p.hoi_nguoi]));
+  return parts.join(' · ');
+}
+function makeText(p){
+  let t=p.dang==='hon_kem'?`${cap(p.nguoi[p.biet.nguoi])} có ${qty(p,p.biet.so)}.`:`${cap(nhom(p))} có ${qty(p,p.tong)}.`;
+  for(const q of p.quan_he) t+=` ${cap(p.nguoi[q.nguoi])} ${q.loai==='hon'?'hơn':'kém'} ${p.nguoi[q.so_voi]} ${q.so} ${U(p)}.`;
+  return t+(p.dang==='hon_kem'&&p.hoi==='tong'?` Hỏi tổng số ${p.do_vat} của ${nhom(p)}?`:p.dang==='hon_kem'&&p.hoi==='mot_nguoi'?` Hỏi ${p.nguoi[p.hoi_nguoi]} có bao nhiêu ${p.do_vat}?`:` Hỏi mỗi người có bao nhiêu ${p.do_vat}?`);
+}
+const opt=(sel,list)=>list.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(t)}</option>`).join('');
+function edRender(p){
+  const n=p.nguoi.length,ppl=p.nguoi.map((x,i)=>[i,cap(x)||`Người ${i+1}`]);
+  let h=`<div class="fr"><span class="k">Dạng toán</span><select id="ed-dang">${opt(p.dang,[['hon_kem','Biết một người, người kia hơn/kém'],['tong_hieu','Biết tổng và phần hơn/kém']])}</select></div>
+  <div class="fr"><span class="k">Đồ vật</span><input type="text" id="ed-dv" value="${esc(p.don_vi)}" aria-label="Loại từ, ví dụ cái" placeholder="cái"><input type="text" id="ed-vat" value="${esc(p.do_vat)}" aria-label="Đồ vật" placeholder="kẹo"><select id="ed-hinh" aria-label="Hình vẽ">${opt(p.hinh,Object.entries(HINH))}</select></div>
+  <div class="fr"><span class="k">Người</span>${p.nguoi.map((x,i)=>`<input type="text" id="ed-n${i}" value="${esc(x)}" aria-label="Người thứ ${i+1}">`).join('')}${n<3?'<button type="button" id="ed-add">+ Thêm người</button>':'<button type="button" id="ed-del">Bớt người</button>'}</div>
+  <div class="fr"><span class="k">Cả nhóm gọi là</span><input type="text" id="ed-nhom" value="${esc(p.ten_nhom)}" style="width:12em" placeholder="hai anh em"></div>`;
+  h+=p.dang==='hon_kem'?`<div class="fr"><span class="k">Đã biết</span><select id="ed-bk" aria-label="Người đã biết">${opt(p.biet.nguoi,ppl)}</select> có <input type="number" id="ed-bs" min="0" max="9999" value="${p.biet.so}" aria-label="Số đã biết"></div>`
+   :`<div class="fr"><span class="k">Tổng cả nhóm</span><input type="number" id="ed-tong" min="1" max="9999" value="${p.tong}" aria-label="Tổng"></div>`;
+  p.quan_he.forEach((q,j)=>{h+=`<div class="fr"><span class="k">So sánh ${j+1}</span><select id="ed-ra${j}" aria-label="Người được so">${opt(q.nguoi,ppl)}</select><select id="ed-rl${j}" aria-label="Hơn hay kém">${opt(q.loai,[['hon','hơn'],['kem','kém']])}</select><select id="ed-rb${j}" aria-label="So với">${opt(q.so_voi,ppl)}</select><input type="number" id="ed-rs${j}" min="0" max="9999" value="${q.so}" aria-label="Hơn kém bao nhiêu"></div>`});
+  if(p.dang==='hon_kem') h+=`<div class="fr"><span class="k">Câu hỏi</span><select id="ed-hoi">${opt(p.hoi,[['tong','Tổng của cả nhóm'],['moi_nguoi','Mỗi người có bao nhiêu'],['mot_nguoi','Riêng một người']])}</select>${p.hoi==='mot_nguoi'?`<select id="ed-hn" aria-label="Hỏi người nào">${opt(p.hoi_nguoi,ppl)}</select>`:''}</div>`;
+  $('edf').innerHTML=h;
+  $('ed-dang').onchange=()=>edRender(readEd(true));
+  if($('ed-hoi')) $('ed-hoi').onchange=()=>edRender(readEd(true));
+  if($('ed-add')) $('ed-add').onclick=()=>{const r=readEd(true);r.nguoi.push('người '+(r.nguoi.length+1));r.quan_he.push({nguoi:r.nguoi.length-1,so_voi:r.nguoi.length-2,loai:'hon',so:2});edRender(r)};
+  if($('ed-del')) $('ed-del').onclick=()=>{const r=readEd(true),m=r.nguoi.length-1;r.nguoi.pop();r.quan_he=r.quan_he.filter(q=>q.nguoi<m&&q.so_voi<m);if(!r.quan_he.length) r.quan_he=[{nguoi:1,so_voi:0,loai:'hon',so:2}];if(r.biet.nguoi>=m) r.biet.nguoi=0;if(r.hoi_nguoi>=m) r.hoi_nguoi=1;edRender(r)};
+}
+function readEd(raw){
+  const g=id=>$(id)?$(id).value:'',n=[0,1,2].filter(i=>$('ed-n'+i)).length,nguoi=[0,1,2].slice(0,n).map(i=>g('ed-n'+i).trim()||`người ${i+1}`);
+  const qh=[];for(let j=0;$('ed-ra'+j);j++) qh.push({nguoi:+g('ed-ra'+j),so_voi:+g('ed-rb'+j),loai:g('ed-rl'+j),so:g('ed-rs'+j)===''?null:+g('ed-rs'+j)});
+  const r={dang:g('ed-dang'),nguoi,do_vat:g('ed-vat').trim(),don_vi:g('ed-dv').trim(),hinh:g('ed-hinh'),ten_nhom:g('ed-nhom').trim(),quan_he:qh,
+    biet:{nguoi:$('ed-bk')?+g('ed-bk'):(P&&P.biet?P.biet.nguoi:0),so:$('ed-bs')?+g('ed-bs'):(P&&P.biet?P.biet.so:10)},tong:$('ed-tong')?+g('ed-tong'):(P&&P.tong||20),
+    hoi:$('ed-hoi')?g('ed-hoi'):'tong',hoi_nguoi:$('ed-hn')?+g('ed-hn'):1};
+  return r;
+}
+$('draw').onclick=()=>{
+  const r=norm(readEd());
+  if(r.err){$('ederr').textContent=r.err;return}
+  const s=solve(r.p);
+  if(s.err){$('ederr').textContent=s.err;return}
+  $('ederr').textContent='';
+  const now=summary(r.p);
+  if(pend&&summary(pend)===now) deText=pendText;
+  else if(!P||summary(P)!==now) deText=makeText(r.p);
+  apply(r.p,s);
+  $('ed').open=false;$('board').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+function apply(p,s){
+  P=p;S=s;cur=0;solved=[];fb=[];pend=null;
+  if(scene3d) scene3d.clear();
+  $('sum').textContent=summary(p);
+  edRender(p);
+  $('board').classList.remove('wait');
+  render();
+}
+function load(ex){
+  $('de').value=ex.t;deText=ex.t;
+  const r=norm(JSON.parse(JSON.stringify(ex.p)));
+  apply(r.p,solve(r.p));
+  $('stat').textContent='';$('ed').open=false;
+}
+
+/* ---------- nhờ Claude đọc đề ---------- */
+function prompt(t){
+  return `Bạn đọc một bài toán có lời văn tiểu học (tiếng Việt) và chỉ trả về MỘT đối tượng JSON, không giải thích, không tự giải bài.
+Dạng:
+- "hon_kem": biết số của một người; người khác hơn/kém (nhiều hơn/ít hơn) người nào đó bao nhiêu. 2 hoặc 3 người.
+- "tong_hieu": biết tổng của cả 2 hoặc 3 người và họ hơn/kém nhau bao nhiêu.
+- "khong_ho_tro": mọi dạng khác (gấp/kém bao nhiêu lần, tỉ số, phân số, hình học, nhiều hơn 3 người, không phải bài toán). Thêm "ly_do" ngắn bằng tiếng Việt.
+Trường:
+- nguoi: tên từng người theo cách viết giữa câu (đại từ viết thường như "anh","em","chị","mẹ"; tên riêng viết hoa như "Lan"), theo thứ tự xuất hiện.
+- do_vat: danh từ không kèm loại từ ("kẹo","táo","bi","hoa","vở"); don_vi: loại từ đếm ("cái","quả","viên","bông","quyển"); hinh: một trong keo|qua|hoa|bi|sach|but|khac.
+- ten_nhom: cách gọi cả nhóm ("hai anh em","ba bạn","hai bạn").
+- biet (chỉ hon_kem): {"nguoi": chỉ số, "so": số}. tong (chỉ tong_hieu): số.
+- quan_he: mỗi câu so sánh là {"nguoi": chỉ số người được nói đến, "so_voi": chỉ số người làm mốc, "loai": "hon" hoặc "kem", "so": số}. "nhiều hơn", "hơn" → hon; "ít hơn", "kém" → kem.
+- hoi: "tong" (hỏi tổng, cả hai/cả ba có bao nhiêu), "moi_nguoi" (hỏi mỗi người), "mot_nguoi" (hỏi riêng một người, thêm "hoi_nguoi": chỉ số).
+Chỉ số tính từ 0. Số là số nguyên.
+Ví dụ 1: "Anh có 15 viên bi, em hơn anh 5 viên, chị kém em 3 viên. Hỏi cả ba có bao nhiêu viên bi?" →
+{"dang":"hon_kem","nguoi":["anh","em","chị"],"do_vat":"bi","don_vi":"viên","hinh":"bi","ten_nhom":"ba người","biet":{"nguoi":0,"so":15},"quan_he":[{"nguoi":1,"so_voi":0,"loai":"hon","so":5},{"nguoi":2,"so_voi":1,"loai":"kem","so":3}],"hoi":"tong"}
+Ví dụ 2: "Hai anh em có 30 cái kẹo, anh nhiều hơn em 4 cái. Hỏi mỗi người có bao nhiêu?" →
+{"dang":"tong_hieu","nguoi":["anh","em"],"do_vat":"kẹo","don_vi":"cái","hinh":"keo","ten_nhom":"hai anh em","tong":30,"quan_he":[{"nguoi":0,"so_voi":1,"loai":"hon","so":4}],"hoi":"moi_nguoi"}
+Đề cần đọc:
+"""${t.slice(0,800)}"""`;
+}
+/* ---------- tự đọc đề theo khuôn (khi không nhờ được Claude) ---------- */
+const PRON=['anh','em','chị','mẹ','bố','ba','bà','ông','cô','chú','bác','con','cháu','cậu','dì'];
+const UNITS=['cái','quả','trái','viên','bông','quyển','cuốn','chiếc','con','cây','tờ','que','hòn','hộp','gói'];
+const GROUP=/^(cả\s+)?(hai|ba)(\s|$)|^cả\s|^tổng|\svà\s/i;
+function localRead(text){
+  const bad=why=>({dang:'khong_ho_tro',ly_do:why});
+  const unread={err:'unread'};
+  let t=text.normalize('NFC').replace(/\s+/g,' ').trim()
+    .replace(/(^|[\s(])2(?= (anh|chị|bạn|người|mẹ|bố|bà|ông))/gi,'$1hai')
+    .replace(/(^|[\s(])3(?= (anh|chị|bạn|người|mẹ|bố|bà|ông))/gi,'$1ba');
+  if(/(^|\s)(gấp \S+ lần|\d+ lần|một nửa|một phần|phần mấy|chu vi|diện tích)|\d\s*\/\s*\d/i.test(t)) return bad('đề có gấp/kém lần, phân số hoặc hình học.');
+  let at=t.search(/(^|[\s.,;])(hỏi|tính|tìm)(\s|$)/i);
+  if(at<0){const m=t.match(/[^.;,?]*(bao nhiêu|mấy)[^.;]*\??$/i);if(!m) return unread;at=m.index}
+  const body=t.slice(0,at),ques=t.slice(at).replace(/^[\s.,;]+/,'').toLowerCase();
+  const clauses=[];let hold='';
+  for(const c of body.split(/[.,;]/).map(x=>x.trim()).filter(Boolean)){
+    hold=hold?hold+', '+c:c;
+    if(/\d/.test(hold)){clauses.push(hold);hold=''}
+  }
+  if(hold||!clauses.length) return unread;
+  const nguoi=[],qh=[],facts=[];let total=null,group='',thing=null,last=null;
+  const clean=x=>x.trim().replace(/^((biết rằng|biết|còn|và|trong đó|nhưng|mà)\s+)+/i,'').replace(/^số \S+ của\s+/i,'').replace(/^[Bb]ạn\s+(?=\p{Lu})/u,'').replace(/\s+(có|được)$/i,'').trim();
+  const person=x=>{
+    let n=clean(x);
+    if(!n||/\d/.test(n)||n.split(' ').length>3) return null;
+    if(PRON.includes(n.toLowerCase())) n=n.toLowerCase();
+    let i=nguoi.findIndex(m=>m.toLowerCase()===n.toLowerCase());
+    if(i<0) i=nguoi.push(n)-1;
+    return i;
+  };
+  const noun=rest=>{
+    const w=(rest||'').trim().toLowerCase().split(' ').filter(Boolean);
+    if(!w.length) return true;
+    if(w.length>4||/\d/.test(rest)||/(^|\s)(rồi|cho|ăn|thêm|bớt|mất|còn)(\s|$)/i.test(rest)) return false;
+    const unit=UNITS.includes(w[0])?w.shift():'';
+    if(!thing) thing={don_vi:unit,do_vat:w.join(' ')};
+    else{if(!thing.don_vi) thing.don_vi=unit;if(!thing.do_vat) thing.do_vat=w.join(' ')}
+    return true;
+  };
+  for(const raw of clauses){
+    const c=clean(raw);let m;
+    if((m=c.match(/^(.+?)\s+(?:(?:có|được)\s+)?(nhiều hơn|ít hơn|hơn|kém|thua)(?:\s+(\D*?))??\s+(?:là\s+)?(\d+)(?:\s+(.*))?$/i))){
+      const prev=last,a=person(m[1]);
+      const b=m[3]&&!/^(là|có)$/i.test(m[3])?person(m[3].replace(/\s+là$/i,'')):prev;
+      if(a===null||b===null||a===b||!noun(m[5])) return unread;
+      qh.push({nguoi:a,so_voi:b,loai:/ít|kém|thua/i.test(m[2])?'kem':'hon',so:+m[4]});last=a;
+    }else if((m=c.match(/^tổng\s.*?(?:là|có)\s+(\d+)(?:\s+(.*))?$/i))){
+      if(total!==null||!noun(m[2])) return unread;
+      total=+m[1];
+    }else if((m=c.match(/^(.+?)\s+(?:có tất cả|có tổng cộng|có|hái được|trồng được|làm được|vẽ được|nuôi được|nuôi|được)\s+(\d+)(?:\s+(.*))?$/i))){
+      if(!noun(m[3])) return unread;
+      if(GROUP.test(m[1])){if(total!==null) return unread;total=+m[2];group=m[1].toLowerCase().replace(/^cả\s+/,'')}
+      else{const a=person(m[1]);if(a===null) return unread;facts.push({nguoi:a,so:+m[2]});last=a}
+    }else return unread;
+  }
+  if(nguoi.length>3) return bad('đề có nhiều hơn 3 người.');
+  if(nguoi.length<2||!qh.length) return unread;
+  const g=ques.match(/(hai|ba) (anh em|chị em|bạn|người|mẹ con|bố con|bà cháu|ông cháu|chị|anh)/);
+  if(/[\s]/.test(group)&&/\svà\s|^tổng/.test(group)) group='';
+  const nm=thing&&thing.do_vat?thing:{don_vi:'',do_vat:(thing&&thing.don_vi)||'đồ vật'};
+  const v=(nm.do_vat+' '+nm.don_vi).toLowerCase(),has=re=>new RegExp(`(^|\\s)(${re})(\\s|$)`).test(v);
+  const hinh=has('kẹo')?'keo':has('hoa')?'hoa':has('bi|bóng')?'bi':has('sách|vở|truyện')?'sach':has('bút')?'but':has('quả|trái|táo|cam|xoài|ổi')?'qua':'khac';
+  const out={nguoi,do_vat:nm.do_vat,don_vi:nm.don_vi,hinh,ten_nhom:group||(g?g[0]:''),quan_he:qh};
+  if(total!==null){
+    if(facts.length) return unread;
+    return {...out,dang:'tong_hieu',tong:total,hoi:'moi_nguoi'};
+  }
+  if(facts.length!==1) return unread;
+  const asked=nguoi.map((x,i)=>new RegExp(`(^|\\s)${x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(\\s+(có|được|là)|\\s*\\?|$)`).test(ques)?i:-1).filter(i=>i>=0);
+  let hoi='moi_nguoi',hn=null;
+  if(/tổng|tất cả|cả (hai|ba|nhà)|(hai|ba) (anh em|chị em|bạn|người|mẹ con|bố con|bà cháu|ông cháu)/.test(ques)&&!/mỗi/.test(ques)) hoi='tong';
+  else if(!/mỗi/.test(ques)){
+    if(asked.length!==1) return unread;
+    hoi='mot_nguoi';hn=asked[0];
+  }
+  return {...out,dang:'hon_kem',biet:facts[0],hoi,hoi_nguoi:hn};
+}
+
+/* ---------- đọc đề: Claude trước, tự đọc theo khuôn nếu không được ---------- */
+const onClaude=!!(window.claude&&window.claude.use);
+if(!onClaude) document.querySelector('.foot span').textContent='Phép tính do trang tự tính; trang tự đọc đề viết theo khuôn. Dạng hỗ trợ: hơn/kém rồi tính, tổng và hiệu (2 hoặc 3 người).';
+const samplerP=(async()=>{
+  try{if(window.claude&&window.claude.use) sampler=await window.claude.use('sample')}catch(e){sampler=null}
+  return sampler;
+})();
+function showEditor(msg,summaryText){
+  $('stat').textContent=msg;
+  $('sum').textContent=summaryText;
+  $('board').classList.add('wait');$('ed').open=true;
+  $('ed').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function readDe(){
+  const t=$('de').value.trim(),st=$('stat');
+  if($('go').disabled) return;
+  if(!t){st.textContent='Gõ đề vào ô trên nhé.';$('de').focus();return}
+  const ex=EX.find(x=>x.t===t);
+  if(ex){load(ex);st.textContent='Đã vẽ đề này ở bên dưới.';$('board').scrollIntoView({behavior:'smooth',block:'start'});return}
+  $('go').disabled=true;st.textContent='Đang đọc đề…';
+  try{
+    await Promise.race([samplerP,new Promise(ok=>setTimeout(ok,3000))]);
+    let v=null,why=onClaude?'Không nhờ được Claude ở đây, trang tự đọc đề.':'';
+    if(sampler){
+      try{
+        v=await sampler.json(prompt(t),{modelTier:'default'});
+        if(typeof v==='string') v=JSON.parse(v);
+        why='';
+      }catch(err){
+        v=null;
+        const c=err&&err.code;
+        why=c==='rate_limited'?'Claude đang bận, trang tự đọc đề.':c==='not_granted'?'Chưa được phép nhờ Claude, trang tự đọc đề.':'Claude chưa đọc được, trang tự đọc đề.';
+      }
+    }
+    if(!v) v=localRead(t);
+    pend=null;$('ederr').textContent='';
+    if(v&&v.err==='unread'){showEditor(`${why} Đề này trang chưa đọc được: điền vào khung bên dưới rồi bấm Vẽ, hoặc viết theo kiểu “Anh có 15 cái kẹo, em hơn anh 5 cái. Hỏi…”.`,'chưa đọc được, điền vào các ô bên dưới');return}
+    const r=norm(v);
+    if(r.err){showEditor(`${why} ${r.err}`.trim(),'chưa đọc được đề này');$('ederr').textContent=r.err;return}
+    const s=solve(r.p);
+    pend=r.p;pendText=t;
+    edRender(r.p);
+    $('ederr').textContent=s.err||'';
+    showEditor(`${why} ${s.err?'Đã đọc đề nhưng chưa vẽ được: '+s.err:'Đã đọc xong. Kiểm tra khung bên dưới rồi bấm Vẽ.'}`.trim(),summary(r.p));
+  }catch(e){
+    showEditor('Có lỗi khi đọc đề. Điền vào khung bên dưới rồi bấm Vẽ.','chưa đọc được đề này');
+  }finally{$('go').disabled=false}
+}
+$('go').onclick=readDe;
+$('ask').onsubmit=e=>{e.preventDefault();readDe()};
+$('de').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();readDe()}};
+
+scene3d=make3d();
+$('chips').insertAdjacentHTML('beforeend',EX.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.c)}</button>`).join(''));
+$('chips').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){load(EX[+b.dataset.i]);$('stat').textContent=''}};
+load(EX[0]);
+window.__test={localRead,norm,solve};
+}
+</script>
+</body>
+</html>
